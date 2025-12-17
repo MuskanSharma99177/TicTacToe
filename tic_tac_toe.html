@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tic Tac Toe</title>
+  <link rel="stylesheet" href="tic_tac_toe.css" />
+</head>
+<body>
+
+  <div class="game-container">
+    <h1>Tic Tac Toe</h1>
+
+    <div class="board" id="board">
+      <div class="cell" id="0"></div>
+      <div class="cell" id="1"></div>
+      <div class="cell" id="2"></div>
+
+      <div class="cell" id="3"></div>
+      <div class="cell" id="4"></div>
+      <div class="cell" id="5"></div>
+
+      <div class="cell" id="6"></div>
+      <div class="cell" id="7"></div>
+      <div class="cell" id="8"></div>
+    </div>
+
+    <button class="restart-btn" id="restart-btn">Restart Game</button>
+    <p class="winner-text" id="result">Result : </p>
+  </div>
+
+</body>
+<script>
+    let turn ='O';
+    //board_array for tracking
+    let turn_count=0;
+    const grid=new Array(9).fill('E');
+    const winner=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+    function checkWinner(){
+        for(let [index0,index1,index2] of winner){
+            if(grid[index0]!=='E' && grid[index1]!=='E' && grid[index2]!=='E'){
+                if(grid[index0]===grid[index1] && grid[index1]===grid[index2]){
+                const result=document.getElementById('result');
+                result.innerHTML=`Result : Winner is ${grid[index0]}`;
+                board.removeEventListener('click',func);
+                return;
+            }
+            }
+        }
+    }
+    const func=(event)=>{
+        if(grid[event.target.id]==='E'){
+            turn_count++;
+            if(turn==='O'){
+            const element=event.target;
+            element.innerHTML='X';
+            grid[event.target.id]='X';
+            turn='X'
+            checkWinner();
+            }
+            else{
+                const element=event.target;
+                element.innerHTML='O';
+                grid[event.target.id]='O';
+                turn='O';
+                checkWinner();
+            }
+            if(turn_count===9){
+                const result=document.getElementById('result');
+                result.innerHTML=`Result : tie`;
+                board.removeEventListener('click',func);
+            }
+        }
+    }
+    const board=document.getElementById('board');
+    board.addEventListener('click',func);
+
+    const restart=document.getElementById('restart-btn');
+    restart.addEventListener('click',(event)=>{
+        turn='O';
+        for(let i=0;i<9;i++){
+            document.getElementById(`${i}`).innerHTML='';
+            grid[`${i}`]='E';
+        }
+        document.getElementById('result').innerHTML="Result : ";
+        board.addEventListener('click',func);
+
+    })
+    
+</script>
+</html>
